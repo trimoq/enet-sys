@@ -22,12 +22,14 @@ fn main() {
         .write_to_file(out_path.join("bindings.rs"))
         .expect("Couldn't write bindings!");
 
-    let dst = Config::new("vendor/enet").build();
+    let dst = Config::new("vendor/enet").build_target("enet").build();
 
     eprintln!("LUL: {}", dst.display());
 
     if target.contains("windows") {
         println!("cargo:rustc-link-lib=dylib=winmm");
+    } else {
+        println!("cargo:rustc-link-search=native={}/build", dst.display());
     }
 
     println!("cargo:rustc-link-search=native={}/lib/static", dst.display());
